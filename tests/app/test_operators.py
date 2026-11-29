@@ -10,6 +10,7 @@ from typing import Any
 import pandas as pd
 from utils.operators import Operator
 from utils.operators import aggregator as agg
+from utils.operators import transformer as agg_transformer
 from utils.operators.loader import PreProcessedLoader
 
 
@@ -103,3 +104,18 @@ def test_yearly_aggregator_sums_value_by_year() -> None:
 
     by_year = dict(zip(result["Year"], result["Value"], strict=True))
     assert by_year == {2024: -150.0, 2025: 200.0}
+
+
+def test_remover_keeps_columns_when_every_row_is_removed() -> None:
+    """Removing every row leaves the remaining frame with its columns intact."""
+    data = pd.DataFrame({"Value": [-10.0, -5.0], "Dilution": [True, True]})
+    remover = agg_transformer.Remover(_FakeOperator(data), lambda row: row["Dilution"])
+    assert list(remover.data.columns) == ["Value", "Dilution"]
+    assert remover.data.empty
+
+
+def test_remover_keeps_columns_on_empty_input() -> None:
+    """Removing from an already-empty frame keeps its columns."""
+    data = pd.DataFrame({"Value": [], "Dilution": []})
+    remover = agg_transformer.Remover(_FakeOperator(data), lambda row: row["Dilution"])
+    assert list(remover.data.columns) == ["Value", "Dilution"]
