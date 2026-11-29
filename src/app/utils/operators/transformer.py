@@ -83,4 +83,11 @@ class Remover(Transformer):
             raise ValueError(msg)
         data = data_list[0]
         data_ = data.copy()
-        return data_[~data_.apply(self._criterion, axis=1)]
+        # Build the mask explicitly: DataFrame.apply on an empty frame returns a
+        # DataFrame, not a Series, and indexing with it drops every column
+        keep_mask = pd.Series(
+            [not self._criterion(row) for _, row in data_.iterrows()],
+            index=data_.index,
+            dtype=bool,
+        )
+        return data_[keep_mask]
