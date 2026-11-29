@@ -4,8 +4,6 @@ import pandas as pd
 from utils.business import standardize_string
 from utils.operators import Operator
 
-# fixit add most actionable, mid-actionable, least actionable tiers
-
 # Description substrings that force a "Fixed" tier regardless of the category default
 EDUCATION_FIXED_KEYWORDS = ["medcurso", "pos graduacao"]
 WORK_FIXED_KEYWORDS = [
@@ -50,9 +48,6 @@ class TierAssigner(Operator):
         `description`/`tags` are unused here but kept for signature parity with
         `_assign_tiers_expense`, since both are called uniformly from `_assign_tiers`.
         """
-        # Specific cases
-        # fixit long-term evaluate fixed and variable differentiation for salary
-
         # General per-category assignment
         return {
             "gift": "Variable",

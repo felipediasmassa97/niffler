@@ -14,8 +14,6 @@ from utils.operators.filter import DateFilter, ThisYearFilter
 if TYPE_CHECKING:
     from utils.operators import Operator
 
-# fixit add percentages of target in parentheses in KPI cards (e.g. category KPIs)
-
 
 # List of KPIs to track
 # (consolidate in new screen, not in monthly or yearly view)
@@ -68,9 +66,6 @@ if TYPE_CHECKING:
 #   - Target: Beginner = <20%, Ideal = <10%, Elite = <0%
 #   - Evaluate yearly, not monthly
 
-# fixit long-term implement investments KPIs
-# fixit long-term implement KPI based on how much of income is invested monthly
-# fixit long-term implement "Months of Runway" KPI
 # Months of Runway = Emergency Fund / Average Monthly Expenses Over Last 6 Months
 # - Target: Beginner: 3 months, Strong: 6 months, Excellent: 12 months
 # Investments:

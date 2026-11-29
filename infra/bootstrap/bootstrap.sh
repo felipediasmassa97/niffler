@@ -9,7 +9,6 @@
 #
 # Idempotent and re-runnable: every step either creates or updates in place.
 
-# fixit move bootstrap to dedicated repository (similar to edap-iam)
 # The objective of bootstrap is to create infra and infra execution roles for new apps
 # This is similar to what Gandalf does
 # Dispatch a scout agent on Gandalf repos to understand how Gandalf manages it, and
