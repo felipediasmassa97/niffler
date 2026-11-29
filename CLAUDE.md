@@ -196,16 +196,24 @@ and the category actionability ranking it references (also documented in
 The backlog lives in GitHub Issues on `felipediasmassa97/niffler` (there is no backlog file in
 the repo), tracked on the
 [niffler backlog](https://github.com/users/felipediasmassa97/projects/1) project board
-(project #1) - add every new issue to it
-(`gh project item-add 1 --owner felipediasmassa97 --url <issue-url>`). Work is organized as **epics** (label `type: epic`) with child issues attached as
-GitHub sub-issues, typed `type: feature` / `type: test` / `type: chore` / `type: spike`, plus an
-`area: *` label. Each issue carries context, acceptance criteria and dependencies
-(GitHub "blocked by" links). `needs-decision` marks issues waiting on the owner's input.
+(project #1, auto-adds new issues from this repo).
+
+Work is organized as **epics** (label `type: epic`) with child issues attached as GitHub
+sub-issues. Every child issue has:
+
+- one type label: `type: feature` / `type: test` / `type: chore` / `type: spike`
+- one or more `area: *` labels
+- exactly one `value: low|medium|high` and one `effort: low|medium|high` label (epics get
+  neither)
+- context, acceptance criteria and dependencies (GitHub "blocked by" links)
+
+`needs-decision` marks issues waiting on the owner's input.
 
 ```bash
 gh issue list --label "type: epic"           # epics
 gh issue view <N>                            # details + acceptance criteria
 gh issue list --search "is:open -label:needs-decision no:assignee"   # ready to pick up
+gh issue list --label "value: high" --label "effort: low"            # quick wins
 ```
 
 Rules:
