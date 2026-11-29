@@ -38,7 +38,6 @@ stack = InfraStack(
     tags=tags,
 )
 
-# fixit check if needed
 # The tags= prop above only tags the CloudFormation stack; it never renders into the
 # template. The live resources were tagged by Terraform, so the same tags must appear as
 # resource properties or the imported stack reports drift on day one

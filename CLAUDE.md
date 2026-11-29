@@ -44,7 +44,7 @@ niffler/
 │       │   │   ├── travel.py        # TripBalanceCalculator (main-trip pre-funding)
 │       │   │   ├── budget.py        # CATEGORY_BUDGETS - category source of truth
 │       │   │   ├── kpis.py          # KPI calculators + CardKpi rendering
-│       │   │   └── forecast.py      # dead code, not wired up anywhere (see below)
+│       │   │   └── forecast.py      # dead code, removal tracked in #40
 │       │   ├── operators/           # composable data-pipeline building blocks (see Architecture)
 │       │   │   ├── loader.py
 │       │   │   ├── filter.py
@@ -56,7 +56,10 @@ niffler/
 │       │                            # `app` extra - see docs/implementation/003__streamlit_cloud_deploy
 │       └── .streamlit/secrets.toml  # gitignored - AWS credentials, see "Data" below
 └── tests/
+    ├── infra/                       # CDK stack assertions
     └── app/                         # pytest tests
+        ├── business_rules/          # unit tests per business rule, on hand-built frozen data
+        ├── test_operators.py        # operator pipeline building blocks
         └── test_screens.py         # UI regression: every screen, every widget state,
                                      # no exception - see "Before committing" below;
                                      # needs AWS secrets, fails (not skips) without them
@@ -188,16 +191,44 @@ a passive dashboard. See [`management-system.md`](management-system.md) for the 
 and the category actionability ranking it references (also documented in
 [`docs/business_rules/categories.md`](docs/business_rules/categories.md)).
 
-## Known gaps (tracked in `docs/backlog.md`)
+## Backlog & workflow: GitHub Issues are the source of truth
 
-- `yearly_view.py`, `patrimony.py`, `validation.py` are stub pages (no content yet).
-- Most KPI targets are unset (`None`) placeholders - see
-  [`docs/business_rules/kpis.md`](docs/business_rules/kpis.md) for the intended values.
-- `CATEGORY_BUDGETS` is a flat placeholder (every category = R$1,000).
-- No custom date-range picker; only preset ranges (This Month, Last 3 Months, etc.).
-- No automated tests covering business rule *calculations* yet (`tests/app/test_app.py`
-  is a placeholder) - `tests/app/test_screens.py` only asserts every screen renders
-  without raising, not that its numbers are correct.
+The backlog lives in GitHub Issues on `felipediasmassa97/niffler` (there is no backlog file in
+the repo), tracked on the
+[niffler backlog](https://github.com/users/felipediasmassa97/projects/1) project board
+(project #1, auto-adds new issues from this repo).
+
+Work is organized as **epics** (label `type: epic`) with child issues attached as GitHub
+sub-issues. Every child issue has:
+
+- one type label: `type: feature` / `type: test` / `type: chore` / `type: spike`
+- one or more `area: *` labels
+- exactly one `value: low|medium|high` and one `effort: low|medium|high` label (epics get
+  neither)
+- context, acceptance criteria and dependencies (GitHub "blocked by" links)
+
+`needs-decision` marks issues waiting on the owner's input.
+
+```bash
+gh issue list --label "type: epic"           # epics
+gh issue view <N>                            # details + acceptance criteria
+gh issue list --search "is:open -label:needs-decision no:assignee"   # ready to pick up
+gh issue list --label "value: high" --label "effort: low"            # quick wins
+```
+
+Rules:
+
+- **All development must start from a GitHub issue, not from an ad-hoc prompt.** If asked to
+  change something that has no issue, create one first (under the right epic, with acceptance
+  criteria and dependencies) and confirm it with the user before implementing.
+- Don't start an issue that is blocked by an open issue.
+- Reference the issue in the branch name, commits and PR (`Closes #N` in the PR body), and
+  check off its acceptance criteria as they're met.
+- **Keep the issues in sync with development**: when scope changes, update the issue body;
+  when new work or a gap is discovered, open a new issue instead of leaving it in chat; when
+  an issue turns out done or obsolete, close it with a comment saying why.
+- Track open work **only** in issues, never in code: no `fixit`/`TODO` comments. If you
+  spot missing work while coding, open an issue instead of leaving a comment.
 
 ## Documentation upkeep
 

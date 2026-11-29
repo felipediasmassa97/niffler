@@ -205,6 +205,3 @@ class AllTimeFilter(DateFilter):
     def end_date(self) -> pd.Timestamp:
         """End date."""
         return self.now
-
-
-# fixit long-term add custom date range filter

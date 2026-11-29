@@ -46,8 +46,8 @@ only, no pass/fail).
 - Trip budget overrun: see [travel.md](travel.md) — always evaluated for the current year,
   independent of the page's date filter
 
-## Known targets (not yet wired to code — currently `None` placeholders, `fixit collab add real
-targets` in `kpis.py`)
+## Known targets (not yet wired to code — currently `None` placeholders in `kpis.py`,
+issue #25)
 
 These are documented intent from `utils/business/kpis.py` comments, useful when the targets are
 eventually filled in:
@@ -71,6 +71,6 @@ The per-category expander computes the same category's expenses three ways side 
 - **Diluted**: dilution applied (lumpy costs smoothed over 12 months)
 
 All three are compared against the same `CATEGORY_BUDGETS` target, which the code itself flags
-as wrong (`fixit correct without/with/diluted extraordinary` — the budget should likely differ
+as wrong (issue #27 — the budget should likely differ
 per variant, since "Diluted" and "With Extraordinary" are not directly comparable to the same
 number).

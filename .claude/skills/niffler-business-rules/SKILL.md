@@ -57,11 +57,11 @@ through `tr.Inverter` (see `monthly_view.py`) rather than re-deriving sign logic
 ## Known unfinished areas (safe to extend, not yet wired up)
 
 - KPI targets are mostly `None` placeholders in `screens/kpis.py`
-  (`fixit collab add real targets`) — see `docs/business_rules/kpis.md` for the intended
+  (issue #25) — see `docs/business_rules/kpis.md` for the intended
   Beginner/Ideal/Elite bands to fill in.
 - `CATEGORY_BUDGETS` is a flat R$1,000 placeholder for every category
-  (`fixit collab add monthly budgets`).
+  (issue #26).
 - Actionability tiers (most/mid/least actionable) exist only as a list in
-  `management-system.md`, not as an assignable field.
+  `management-system.md`, not as an assignable field (issue #28).
 - `utils/business/forecast.py` is dead code (confirmed unused anywhere in `src/`) — the file's
-  own comment already flags it `fixit deprecated file, remove after verifying no usage`.
+  removal is tracked in issue #40.

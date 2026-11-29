@@ -23,13 +23,11 @@ from utils.operators import transformer as tr
 PAGE_TITLE = "KPIs"
 PAGE_URL = "kpis"
 
-# fixit collab add real targets
 TARGET_TOTAL_INCOME = None
 TARGET_TOTAL_EXPENSES = None
 TARGET_NET_INCOME = None
 TARGET_NET_INCOME_PERC = None
 
-# fixit collab add real targets
 TARGET_INCOME_INCREASE_PERC = None
 TARGET_EXPENSES_INCREASE_PERC = None
 TARGET_EXPENSES_INFLATION_PERC = None
@@ -43,7 +41,6 @@ def kpis() -> None:
     st.title("KPIs")
 
     # Date filter
-    # fixit long-term add custom date range picker
     cmp_date_filter = st.selectbox(
         "Date Range",
         options=[
@@ -359,7 +356,7 @@ def _render_expenses_category_details(
                     title="Actuals",
                     subtitle="Only Ordinary",
                     value=calc_cat_not_dil_without_extra.expenses_by_category[cat],
-                    target=CATEGORY_BUDGETS[cat],  # fixit correct without extraordinary
+                    target=CATEGORY_BUDGETS[cat],
                     higher_is_better=False,
                 ).card()
             with cols[1]:
@@ -367,7 +364,7 @@ def _render_expenses_category_details(
                     title="Actuals",
                     subtitle="With Extraordinary",
                     value=calc_cat_not_dil_with_extra.expenses_by_category[cat],
-                    target=CATEGORY_BUDGETS[cat],  # fixit correct with extraordinary
+                    target=CATEGORY_BUDGETS[cat],
                     higher_is_better=False,
                 ).card()
             with cols[2]:
@@ -375,7 +372,7 @@ def _render_expenses_category_details(
                     title="Actuals",
                     subtitle="Diluted",
                     value=calc_cat_dil.expenses_by_category[cat],
-                    target=CATEGORY_BUDGETS[cat],  # fixit correct diluted
+                    target=CATEGORY_BUDGETS[cat],
                     higher_is_better=False,
                 ).card()
 

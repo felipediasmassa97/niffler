@@ -20,7 +20,6 @@ def monthly_view() -> None:
     st.title("Monthly View")
 
     # Date filter
-    # fixit long-term add custom date range picker
     cmp_date_filter = st.selectbox(
         "Date Range",
         options=[
