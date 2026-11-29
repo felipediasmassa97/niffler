@@ -194,7 +194,10 @@ and the category actionability ranking it references (also documented in
 ## Backlog & workflow: GitHub Issues are the source of truth
 
 The backlog lives in GitHub Issues on `felipediasmassa97/niffler` (there is no backlog file in
-the repo). Work is organized as **epics** (label `type: epic`) with child issues attached as
+the repo), tracked on the
+[niffler backlog](https://github.com/users/felipediasmassa97/projects/1) project board
+(project #1) - add every new issue to it
+(`gh project item-add 1 --owner felipediasmassa97 --url <issue-url>`). Work is organized as **epics** (label `type: epic`) with child issues attached as
 GitHub sub-issues, typed `type: feature` / `type: test` / `type: chore` / `type: spike`, plus an
 `area: *` label. Each issue carries context, acceptance criteria and dependencies
 (GitHub "blocked by" links). `needs-decision` marks issues waiting on the owner's input.
