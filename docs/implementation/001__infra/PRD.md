@@ -112,7 +112,7 @@ split and the per-env state bucket pattern, and changes the rest:
   proves the read path works against whatever is in the bucket at the time (including "empty
   bucket raises a clear error"), not against a specific real snapshot.
 - Narrowing the `fmassa` SSO permission set away from `AdministratorAccess` — tracked as a new
-  backlog item, `CL-04` (now GitHub issue #38), not part of this PRD.
+  backlog item, `CL-04`, not part of this PRD.
 
 **What this PRD does not cover (explicit follow-up, not blocking):** whether `demo` and/or
 `prod` ever get an actual Streamlit Cloud deployment (and thus their own Secrets UI wiring) is a
@@ -160,7 +160,7 @@ three environments' infra is built uniformly regardless. Only `dev`'s Streamlit 
   convention, not a hard technical barrier, since an admin session is technically capable of
   bypassing it. It still adds real value (a narrow, auditable, CloudTrail-visible path for the
   intended workflow), and would matter immediately if the permission set were ever narrowed.
-  That narrowing is tracked as a new backlog item, `CL-04` (now GitHub issue #38), not part of this PRD.
+  That narrowing is tracked as a new backlog item, `CL-04`, not part of this PRD.
 
 ### Why the IAM roles are shared across environments
 
@@ -674,7 +674,7 @@ cd src/app && uv run streamlit run main.py
 - Database of any kind (`CL-01` sub-item — pricing research not done yet).
 - CI/CD (`CL-02`) — everything here is a manual, local command.
 - App-level auth / allowed-emails (`CL-03`).
-- Narrowing the `fmassa` SSO permission set (`CL-04`, now GitHub issue #38).
+- Narrowing the `fmassa` SSO permission set (`CL-04`).
 - Automatic Mobills fetching or a sync Lambda (`DP-01`, `DP-02`).
 - Uploading any snapshot data to S3 (see Scope above) — the buckets are delivered empty.
 - Deploying `demo`/`prod` to Streamlit Cloud (a hosting decision, not an infra one).

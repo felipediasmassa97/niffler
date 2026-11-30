@@ -8,6 +8,39 @@ There is no backend, database, or auth - it's a single-user app that reads one E
 S3 per run. It's deployed publicly on Streamlit Community Cloud (see "Data" below), though only
 the user has any reason to open it.
 
+## Workflows and related repos
+
+Mobills is the record of truth. Two workflows move data in opposite directions around it:
+
+```
+         Workflow 2 (write path)                              Workflow 1 (read path)
+Bank / card ──► Pluggy or niffler-android ──► niffler-capture ──► MOBILLS ──► export .xlsx ──► S3 ──► niffler
+                                              (Telegram labeling,           (manual today)
+                                               Mobills import file)
+```
+
+- **Workflow 1 - Mobills → dashboard (this repo).** The Mobills export is uploaded to S3 and
+  niffler reads it. niffler is the visualization/consolidation frontend only: no ingestion,
+  bot, or backend code goes here.
+- **Workflow 2 - transaction → Mobills (other repos).** Mobills has no public API and typing
+  every transaction by hand is easy to neglect, so a separate stack captures bank transactions
+  and prompts for labels soon after they happen:
+  - [`niffler-capture`](https://github.com/felipediasmassa97/niffler-capture) (private):
+    Pluggy (Open Finance) ingestion, Telegram labeling bot, Mobills import file generator,
+    missing-in-Mobills detection.
+  - [`niffler-android`](https://github.com/felipediasmassa97/niffler-android) (private):
+    Expo app that reads bank and VR/VA purchase notifications and sends them to
+    `niffler-capture`.
+- **Where they touch:** `niffler-capture` only *reads* this repo's S3 snapshots, to know what
+  Mobills already has and which categories exist. The snapshot layout
+  (`snapshots/YYYYMMDD.xlsx`, latest = lexicographic max) is a contract between the repos.
+- **Long-term:** replacing Mobills with an own ledger API (`niffler-api`, not created) is a
+  long-term option. It starts only if bridging Mobills becomes a major workaround; niffler would then read
+  from that API instead of the export.
+
+Each repo keeps its own backlog in its GitHub Issues, all on the same project board (see
+"Backlog & workflow" below). Cross-repo dependencies use GitHub "blocked by" links.
+
 ## Tech stack
 
 - Python >=3.14, managed with `uv`
@@ -44,7 +77,7 @@ niffler/
 │       │   │   ├── travel.py        # TripBalanceCalculator (main-trip pre-funding)
 │       │   │   ├── budget.py        # CATEGORY_BUDGETS - category source of truth
 │       │   │   ├── kpis.py          # KPI calculators + CardKpi rendering
-│       │   │   └── forecast.py      # dead code, removal tracked in #40
+│       │   │   └── forecast.py      # dead code, due for removal
 │       │   ├── operators/           # composable data-pipeline building blocks (see Architecture)
 │       │   │   ├── loader.py
 │       │   │   ├── filter.py
@@ -196,7 +229,8 @@ and the category actionability ranking it references (also documented in
 The backlog lives in GitHub Issues on `felipediasmassa97/niffler` (there is no backlog file in
 the repo), tracked on the
 [niffler backlog](https://github.com/users/felipediasmassa97/projects/1) project board
-(project #1, auto-adds new issues from this repo).
+(project #1, auto-adds new issues from this repo; issues in `niffler-capture` and
+`niffler-android` are added with `gh project item-add 1 --owner felipediasmassa97 --url <issue>`).
 
 Work is organized as **epics** (label `type: epic`) with child issues attached as GitHub
 sub-issues. Every child issue has:
@@ -229,6 +263,9 @@ Rules:
   an issue turns out done or obsolete, close it with a comment saying why.
 - Track open work **only** in issues, never in code: no `fixit`/`TODO` comments. If you
   spot missing work while coding, open an issue instead of leaving a comment.
+- Never reference issue numbers (`#26`, "tracked in issue #40", "epic #12") in code, tests or
+  docs: they go stale when issues close or move. Describe the gap itself in plain words; the
+  link from work to issue lives only in branch names, commits and PRs.
 
 ## Documentation upkeep
 
