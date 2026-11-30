@@ -21,7 +21,7 @@ Bank / card ──► Pluggy or niffler-android ──► niffler-capture ──
 
 - **Workflow 1 - Mobills → dashboard (this repo).** The Mobills export is uploaded to S3 and
   niffler reads it. niffler is the visualization/consolidation frontend only: no ingestion,
-  bot, or backend code goes here. Automating this path is epic #12.
+  bot, or backend code goes here.
 - **Workflow 2 - transaction → Mobills (other repos).** Mobills has no public API and typing
   every transaction by hand is easy to neglect, so a separate stack captures bank transactions
   and prompts for labels soon after they happen:
@@ -32,10 +32,10 @@ Bank / card ──► Pluggy or niffler-android ──► niffler-capture ──
     Expo app that reads bank and VR/VA purchase notifications and sends them to
     `niffler-capture`.
 - **Where they touch:** `niffler-capture` only *reads* this repo's S3 snapshots, to know what
-  Mobills already has and which categories exist (#73). The snapshot layout
+  Mobills already has and which categories exist. The snapshot layout
   (`snapshots/YYYYMMDD.xlsx`, latest = lexicographic max) is a contract between the repos.
-- **Long-term:** replacing Mobills with an own ledger API (`niffler-api`, not created) is epic
-  #72. It starts only if bridging Mobills becomes a major workaround; niffler would then read
+- **Long-term:** replacing Mobills with an own ledger API (`niffler-api`, not created) is a
+  long-term option. It starts only if bridging Mobills becomes a major workaround; niffler would then read
   from that API instead of the export.
 
 Each repo keeps its own backlog in its GitHub Issues, all on the same project board (see
@@ -77,7 +77,7 @@ niffler/
 │       │   │   ├── travel.py        # TripBalanceCalculator (main-trip pre-funding)
 │       │   │   ├── budget.py        # CATEGORY_BUDGETS - category source of truth
 │       │   │   ├── kpis.py          # KPI calculators + CardKpi rendering
-│       │   │   └── forecast.py      # dead code, removal tracked in #40
+│       │   │   └── forecast.py      # dead code, due for removal
 │       │   ├── operators/           # composable data-pipeline building blocks (see Architecture)
 │       │   │   ├── loader.py
 │       │   │   ├── filter.py
@@ -263,6 +263,9 @@ Rules:
   an issue turns out done or obsolete, close it with a comment saying why.
 - Track open work **only** in issues, never in code: no `fixit`/`TODO` comments. If you
   spot missing work while coding, open an issue instead of leaving a comment.
+- Never reference issue numbers (`#26`, "tracked in issue #40", "epic #12") in code, tests or
+  docs: they go stale when issues close or move. Describe the gap itself in plain words; the
+  link from work to issue lives only in branch names, commits and PRs.
 
 ## Documentation upkeep
 

@@ -55,7 +55,7 @@ per-category default. A category/description combination not covered raises a `K
 
 ## Known gap
 
-Tracked in issue #28 (most/mid/least actionable tiers) — the "actionability"
+Most/mid/least actionable tiers: the "actionability"
 ranking currently only exists as a plain list in [`management-system.md`](../../management-system.md)
 (used manually during biweekly reviews); it is not yet an assignable field on transactions. See
 [categories.md](categories.md) for that list.

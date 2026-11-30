@@ -47,6 +47,6 @@ for how each is diluted/tiered.
 ## Budgets
 
 `CATEGORY_BUDGETS` currently hardcodes every category to R$1,000/period as a placeholder
-(issue #26) — not yet real per-category targets. Used by
+— not yet real per-category targets. Used by
 `KpiCategoryCalculator.expenses_budget_utilization_perc_by_category` and the per-category KPI
 expander on the KPIs page.

@@ -23,7 +23,7 @@ INCOME_CATEGORIES = ["Gift", "Refund", "Rewards", "Salary"]
 
 
 def test_category_budgets_placeholder_is_documented_current_behavior() -> None:
-    """Every category budgets to the same flat placeholder (placeholder until #26)."""
+    """Every category budgets to the same flat placeholder until real ones are set."""
     assert set(CATEGORY_BUDGETS.values()) == {1000}
 
 
